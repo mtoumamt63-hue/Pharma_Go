@@ -1,50 +1,174 @@
-# Welcome to your Expo app 👋
+# PharmaGo - Application Mobile Frontend
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## 📱 Description
 
-## Get started
+PharmaGo est une application mobile React Native/Expo pour la gestion de pharmacies en ligne. Cette application permet aux clients de commander des médicaments, aux pharmacies de gérer leurs produits et commandes, et aux livreurs de gérer leurs livraisons.
 
-1. Install dependencies
+## 🚀 Fonctionnalités
 
+### 👤 Client
+- Recherche de produits et pharmacies
+- Ajout de produits au panier
+- Passage de commandes
+- Suivi des commandes
+- Gestion des favoris
+
+### 🏥 Pharmacie
+- Gestion du profil pharmacie
+- Gestion des produits (ajout, modification, suppression)
+- Gestion des commandes
+- Statistiques et tableaux de bord
+
+### 🚚 Livreur
+- Gestion du profil livreur
+- Consultation des livraisons
+- Mise à jour du statut des livraisons
+- Suivi en temps réel
+
+## 🛠️ Technologies
+
+- **React Native** - Framework mobile
+- **Expo** - Plateforme de développement
+- **TypeScript** - Langage de programmation
+- **React Navigation** - Navigation
+- **Expo Router** - Routage basé sur les fichiers
+- **React Native Maps** - Cartes et géolocalisation
+- **AsyncStorage** - Stockage local
+
+## 📦 Installation
+
+1. **Cloner le repository**
+   ```bash
+   git clone <repository-url>
+   cd pharmacie-app
+   ```
+
+2. **Installer les dépendances**
    ```bash
    npm install
    ```
 
-2. Start the app
-
+3. **Démarrer l'application**
    ```bash
-   npx expo start
+   npm start
    ```
 
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## 🏃‍♂️ Démarrage rapide
 
 ```bash
-npm run reset-project
+# Installer les dépendances
+npm install
+
+# Démarrer en mode développement
+npm start
+
+# Lancer sur Android
+npm run android
+
+# Lancer sur iOS
+npm run ios
+
+# Lancer sur Web
+npm run web
 ```
 
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
+## 📁 Structure du projet
 
-## Learn more
+```
+pharmacie-app/
+├── app/                    # Pages de l'application (Expo Router)
+│   ├── (tabs-client)/     # Interface client
+│   ├── (tabs-pharmacy)/   # Interface pharmacie
+│   ├── (tabs-delivery)/   # Interface livreur
+│   └── ...
+├── components/            # Composants réutilisables
+├── constants/             # Constantes et thèmes
+├── hooks/                 # Hooks personnalisés
+├── services/              # Services (API mock)
+├── types/                 # Types TypeScript
+└── assets/                # Images et ressources
+```
 
-To learn more about developing your project with Expo, look at the following resources:
+## 🔧 Configuration
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
+### Variables d'environnement
 
-## Join the community
+Copiez `env.example` vers `.env` et configurez :
 
-Join our community of developers creating universal apps.
+```env
+EXPO_PUBLIC_APP_NAME=PharmaGo
+EXPO_PUBLIC_APP_VERSION=1.0.0
+EXPO_PUBLIC_APP_ENV=development
+EXPO_PUBLIC_DEBUG_MODE=true
+```
 
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+## 🎨 Interface utilisateur
+
+L'application utilise un design moderne avec :
+- Thème sombre/clair adaptatif
+- Interface intuitive et accessible
+- Animations fluides
+- Responsive design
+
+## 📱 Compatibilité
+
+- **Android** : 6.0+ (API 23+)
+- **iOS** : 11.0+
+- **Web** : Navigateurs modernes
+
+## 🧪 Mode développement
+
+L'application fonctionne en mode mock pour le développement frontend :
+- Tous les appels API sont simulés
+- Pas de connexion backend requise
+- Données de test intégrées
+
+## 📋 Scripts disponibles
+
+```bash
+npm start          # Démarrer le serveur de développement
+npm run android    # Lancer sur Android
+npm run ios        # Lancer sur iOS
+npm run web        # Lancer sur Web
+npm run lint       # Vérifier le code
+```
+
+## 🐛 Dépannage
+
+### Problèmes courants
+
+1. **Erreur de cache**
+   ```bash
+   npx expo start --clear
+   ```
+
+2. **Problèmes de dépendances**
+   ```bash
+   rm -rf node_modules package-lock.json
+   npm install
+   ```
+
+3. **Problèmes de build**
+   ```bash
+   npx expo install --fix
+   ```
+
+## 📄 Licence
+
+Ce projet est sous licence MIT.
+
+## 🤝 Contribution
+
+1. Fork le projet
+2. Créer une branche feature (`git checkout -b feature/AmazingFeature`)
+3. Commit les changements (`git commit -m 'Add some AmazingFeature'`)
+4. Push vers la branche (`git push origin feature/AmazingFeature`)
+5. Ouvrir une Pull Request
+
+## 📞 Support
+
+Pour toute question ou problème, veuillez ouvrir une issue sur GitHub.
+
+---
+
+**Note** : Cette application fonctionne actuellement en mode frontend uniquement avec des données mockées. Pour une utilisation en production, connectez-vous à votre backend API.
