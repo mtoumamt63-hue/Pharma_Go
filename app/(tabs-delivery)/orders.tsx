@@ -4,15 +4,15 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useRef, useState } from 'react';
 import {
-    ActivityIndicator,
-    Alert,
-    Animated,
-    Dimensions,
-    FlatList,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View
+  ActivityIndicator,
+  Alert,
+  Animated,
+  Dimensions,
+  FlatList,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View
 } from 'react-native';
 import { apiService } from '../../services/api';
 
@@ -179,7 +179,7 @@ export default function DeliveryOrdersScreen() {
       case 'en_preparation': return '#F59E0B';
       case 'pret': return '#8B5CF6';
       case 'en_cours': return '#F59E0B';
-      case 'livree': return '#10B981';
+      case 'livree': return '#03691b';
       case 'annulee': return '#EF4444';
       default: return '#6B7280';
     }
@@ -951,6 +951,18 @@ const styles = StyleSheet.create({
     shadowOpacity: 0.2,
     shadowRadius: 8,
     elevation: 4
+  },
+  startBtn: {
+    // Style spécifique pour le bouton "Commencer"
+  },
+  mapBtn: {
+    // Style spécifique pour le bouton "Carte"
+  },
+  deliverBtn: {
+    // Style spécifique pour le bouton "Livrer"
+  },
+  infoBtn: {
+    // Style spécifique pour le bouton d'information
   },
   actionBtnGradient: {
     flexDirection: 'row',

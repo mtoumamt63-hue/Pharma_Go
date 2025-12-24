@@ -50,7 +50,7 @@ export default function DeliveryProfileScreen() {
     try {
       // Simulation de données pour mode démo (backend déconnecté)
       setTimeout(() => {
-        const demoProfile = {
+        const demoProfile: DeliveryProfile = {
           id: 1,
           nom: 'Martin',
           prenom: 'Pierre',
@@ -58,7 +58,10 @@ export default function DeliveryProfileScreen() {
           email: 'pierre.martin@example.com',
           statut: 'disponible',
           zone_livraison: 'Paris 15ème, 75015',
-          date_creation: '2024-01-01T00:00:00Z'
+          date_creation: '2024-01-01T00:00:00Z',
+          latitude: 48.8422,
+          longitude: 2.3219,
+          utilisateur_statut: 'actif'
         };
         
         setProfile(demoProfile);

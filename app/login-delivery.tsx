@@ -35,7 +35,7 @@ export default function LoginDeliveryScreen() {
       setLoading(false);
       
       // Comptes de démo
-      const demoAccounts = {
+      const demoAccounts: Record<string, string> = {
         'livreur@demo.com': 'demo123',
         'demo@delivery.com': 'demo123',
         'delivery@test.com': 'test123'

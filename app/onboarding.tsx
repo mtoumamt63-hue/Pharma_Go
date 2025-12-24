@@ -151,7 +151,7 @@ export default function OnboardingScreen() {
                 <Ionicons
                   name={role.icon as any}
                   size={20}
-                  color={selectedRole === role.value ? '#00796B' : '#333'}
+                  color={selectedRole === role.value ? '#03691b' : '#333'}
                 />
                 <Text
                   style={[
@@ -162,7 +162,7 @@ export default function OnboardingScreen() {
                   {role.label}
                 </Text>
                 {selectedRole === role.value && (
-                  <Ionicons name="checkmark" size={20} color="#00796B" />
+                  <Ionicons name="checkmark" size={20} color="#03691b" />
                 )}
               </TouchableOpacity>
             ))}
@@ -297,7 +297,7 @@ const styles = StyleSheet.create({
     flex: 1,
   },
   dropdownItemTextSelected: {
-    color: '#00796B',
+    color: '#03691b',
     fontWeight: '600',
   },
 });

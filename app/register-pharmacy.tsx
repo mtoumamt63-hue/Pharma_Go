@@ -68,7 +68,7 @@ export default function RegisterPharmacyScreen() {
           <View style={styles.form}>
             {/* Username */}
             <View style={styles.inputContainer}>
-              <Ionicons name="person-outline" size={20} color="#00796B" style={styles.inputIcon} />
+              <Ionicons name="person-outline" size={20} color="#03691b" style={styles.inputIcon} />
               <TextInput
                 style={styles.input}
                 placeholder="Nom de la pharmacie"
@@ -81,7 +81,7 @@ export default function RegisterPharmacyScreen() {
 
             {/* Email */}
             <View style={styles.inputContainer}>
-              <Ionicons name="mail-outline" size={20} color="#00796B" style={styles.inputIcon} />
+              <Ionicons name="mail-outline" size={20} color="#03691b" style={styles.inputIcon} />
               <TextInput
                 style={styles.input}
                 placeholder="Adresse e-mail"
@@ -95,7 +95,7 @@ export default function RegisterPharmacyScreen() {
 
             {/* Mot de passe */}
             <View style={styles.inputContainer}>
-              <Ionicons name="lock-closed-outline" size={20} color="#00796B" style={styles.inputIcon} />
+              <Ionicons name="lock-closed-outline" size={20} color="#03691b" style={styles.inputIcon} />
               <TextInput
                 style={styles.input}
                 placeholder="Mot de passe"
@@ -167,7 +167,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 28,
     fontWeight: '700',
-    color: '#00796B',
+    color: '#03691b',
     textAlign: 'center',
   },
   subtitle: {
@@ -197,7 +197,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   signupButton: {
-    backgroundColor: '#00796B',
+    backgroundColor: '#03691b',
     paddingVertical: 16,
     borderRadius: 12,
     alignItems: 'center',
@@ -257,7 +257,7 @@ const styles = StyleSheet.create({
     color: '#666',
   },
   signinLinkText: {
-    color: '#00796B',
+    color: '#03691b',
     fontWeight: '600',
   },
 });

@@ -6,6 +6,7 @@ import { Platform } from 'react-native';
 import { HapticTab } from '@/components/haptic-tab';
 import TabBarBackground from '@/components/ui/tab-bar-background';
 import { Colors } from '@/constants/colors';
+import 'react-native-get-random-values';
 
 export default function ClientTabLayout() {
   return (

@@ -3,15 +3,15 @@ import { Ionicons } from '@expo/vector-icons';
 import { router, useLocalSearchParams } from 'expo-router';
 import React, { useMemo, useState } from 'react';
 import {
-    Dimensions,
-    Image,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  Dimensions,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
-import MapView, { LatLng, Marker } from 'react-native-maps';
+import { PlatformMap, PlatformMarker, LatLng } from '@/components/PlatformMap';
 
 const { width } = Dimensions.get('window');
 
@@ -140,7 +140,7 @@ export default function PharmacyDetailsScreen() {
           <View style={styles.mapContainer}>
             <Text style={styles.sectionTitle}>Localisation</Text>
             <View style={styles.mapWrapper}>
-              <MapView
+              <PlatformMap
                 style={styles.map}
                 initialRegion={{
                   latitude: pharmacy.location.latitude,
@@ -149,12 +149,12 @@ export default function PharmacyDetailsScreen() {
                   longitudeDelta: 0.01,
                 }}
               >
-                <Marker coordinate={pharmacy.location} title={pharmacy.name} description={pharmacy.address}>
+                <PlatformMarker coordinate={pharmacy.location} title={pharmacy.name} description={pharmacy.address}>
                   <View style={styles.mapMarker}>
                     <Ionicons name="medkit-outline" size={20} color="#fff" />
                   </View>
-                </Marker>
-              </MapView>
+                </PlatformMarker>
+              </PlatformMap>
             </View>
           </View>
         )}

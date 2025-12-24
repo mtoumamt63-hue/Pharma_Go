@@ -31,7 +31,7 @@ export default function LoginPharmacyScreen() {
       setLoading(false);
       
       // Comptes de démo
-      const demoAccounts = {
+      const demoAccounts: Record<string, string> = {
         'pharmacie@demo.com': 'demo123',
         'demo@pharmacy.com': 'demo123',
         'pharma@test.com': 'test123'
@@ -186,7 +186,7 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   loginButton: {
-    backgroundColor: '#00796B',
+    backgroundColor: '#03691b',
     paddingVertical: 16,
     borderRadius: 12,
     alignItems: 'center',
@@ -204,7 +204,7 @@ const styles = StyleSheet.create({
   },
   forgotPasswordText: {
     fontSize: 14,
-    color: '#00796B',
+    color: '#03691b',
   },
   signupLink: {
     alignItems: 'center',
@@ -214,7 +214,7 @@ const styles = StyleSheet.create({
     color: '#666',
   },
   signupLinkText: {
-    color: '#00796B',
+    color: '#03691b',
     fontWeight: '600',
   },
 });

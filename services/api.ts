@@ -121,13 +121,7 @@ class ApiService {
     return this.mockRequest();
   }
 
-  async getPharmacyProducts(params?: any): Promise<any> {
-    console.log('📦 Mock getPharmacyProducts:', params);
-    return this.mockRequest({
-      data: [],
-      pagination: { page: 1, limit: 10, total: 0, pages: 0 }
-    });
-  }
+  // Note: getPharmacyProducts est défini plus bas avec pharmacieId
 
   async createProduct(data: any, imageUri?: string): Promise<{ success: boolean; message: string; data: { id: number } }> {
     console.log('➕ Mock createProduct:', data, imageUri);
@@ -444,5 +438,4 @@ class ApiService {
 // Instance singleton
 export const apiService = new ApiService();
 
-// Export des types
-export type { AuthResponse, PharmacyProfile, Product, User };
+// Types déjà exportés dans l'interface, pas besoin de réexporter

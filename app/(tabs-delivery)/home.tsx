@@ -4,12 +4,12 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useEffect, useState } from 'react';
 import {
-    ActivityIndicator,
-    Alert,
-    StyleSheet,
-    Text,
-    TouchableOpacity,
-    View,
+  ActivityIndicator,
+  Alert,
+  StyleSheet,
+  Text,
+  TouchableOpacity,
+  View,
 } from 'react-native';
 import { apiService } from '../../services/api';
 
@@ -55,7 +55,7 @@ export default function DeliveryHomeScreen() {
 
   const getStatusColor = (statut: string) => {
     switch (statut) {
-      case 'disponible': return '#10B981';
+      case 'disponible': return '#03691b';
       case 'occupe': return '#F59E0B';
       case 'indisponible': return '#EF4444';
       default: return '#6B7280';
@@ -110,7 +110,7 @@ export default function DeliveryHomeScreen() {
       <View style={styles.statsContainer}>
         <View style={styles.statsRow}>
           <View style={[styles.statCard, styles.statToday]}>
-            <Ionicons name="today-outline" size={24} color="#10B981" />
+            <Ionicons name="today-outline" size={24} color="#03691b" />
             <Text style={styles.statValue}>{stats?.livraisons_aujourd_hui || 0}</Text>
             <Text style={styles.statLabel}>Aujourd&apos;hui</Text>
           </View>
@@ -223,7 +223,7 @@ export default function DeliveryHomeScreen() {
             {stats?.total_livraisons || 0} livraisons effectuées au total
           </Text>
         </View>
-        {stats?.livraisons_en_cours > 0 && (
+        {stats && stats.livraisons_en_cours > 0 && (
           <View style={styles.activityCard}>
             <Ionicons name="warning-outline" size={20} color="#F59E0B" />
             <Text style={styles.activityText}>

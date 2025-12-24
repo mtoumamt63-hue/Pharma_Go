@@ -59,7 +59,7 @@ export default function LoginScreen() {
             <View style={styles.inputGroup}>
              
               <View style={styles.inputContainer}>
-                <Ionicons name="mail-outline" size={20} color="#00796B" style={styles.inputIcon} />
+                <Ionicons name="mail-outline" size={20} color="#03691b" style={styles.inputIcon} />
                 <TextInput
                   style={styles.input}
                   placeholder="Adresse email"
@@ -76,7 +76,7 @@ export default function LoginScreen() {
             <View style={styles.inputGroup}>
              
               <View style={styles.inputContainer}>
-                <Ionicons name="lock-closed-outline" size={20} color="#00796B" style={styles.inputIcon} />
+                <Ionicons name="lock-closed-outline" size={20} color="#03691b" style={styles.inputIcon} />
                 <TextInput
                   style={styles.input}
                   placeholder="••••••••"
@@ -146,7 +146,7 @@ const styles = StyleSheet.create({
   title: {
     fontSize: 32,
     fontWeight: '700',
-    color: '#00796B',
+    color: '#03691b',
     textAlign: 'center',
     marginBottom: 8,
   },
@@ -159,6 +159,9 @@ const styles = StyleSheet.create({
   },
   form: {
     flex: 1,
+  },
+  inputGroup: {
+    marginBottom: 8,
   },
   inputContainer: {
     flexDirection: 'row',
@@ -177,13 +180,13 @@ const styles = StyleSheet.create({
     paddingVertical: 12,
   },
   loginButton: {
-    backgroundColor: '#00796B',
+    backgroundColor: '#03691b',
     paddingVertical: 16,
     borderRadius: 12,
     alignItems: 'center',
     marginTop: 8,
     marginBottom: 20,
-    shadowColor: '#00796B',
+    shadowColor: '#03691b',
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.3,
     shadowRadius: 8,
@@ -200,7 +203,7 @@ const styles = StyleSheet.create({
   },
   forgotPasswordText: {
     fontSize: 14,
-    color: '#00796B',
+    color: '#03691b',
   },
   signupLink: {
     alignItems: 'center',
@@ -210,7 +213,7 @@ const styles = StyleSheet.create({
     color: '#666',
   },
   signupLinkText: {
-    color: '#00796B',
+    color: '#03691b',
     fontWeight: '600',
   },
 });

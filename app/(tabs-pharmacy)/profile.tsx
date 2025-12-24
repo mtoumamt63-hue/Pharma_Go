@@ -51,14 +51,16 @@ export default function PharmacyProfileScreen() {
       
       // Simulation de données pour mode démo (backend déconnecté)
       setTimeout(() => {
-        const demoProfile = {
+        const demoProfile: PharmacyProfile = {
           id: 1,
           nom: 'Pharmacie Centrale Demo',
           adresse: '123 Avenue des Champs-Élysées, 75008 Paris',
           telephone: '01 23 45 67 89',
           email: 'contact@pharmacie-centrale-demo.fr',
           statut: 'active',
-          date_creation: '2024-01-01T00:00:00Z'
+          latitude: 48.8566,
+          longitude: 2.3522,
+          note_moyenne: 4.5
         };
         
         setProfile(demoProfile);

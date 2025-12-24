@@ -134,7 +134,7 @@ export default function PharmacyHomeScreen() {
 
   const doSearch = () => {
     if (mode === 'orders') router.push('/(tabs-pharmacy)/orders');
-    else router.push('/(tabs-pharmacy)/products');
+    else router.push('/pharmacy/products' as any);
   };
 
   if (loading) {
@@ -173,7 +173,7 @@ export default function PharmacyHomeScreen() {
               activeOpacity={0.8}
             >
               <Ionicons name="notifications-outline" size={20} color="#fff" />
-              {stats?.commandes.en_attente > 0 && (
+              {stats && stats.commandes?.en_attente > 0 && (
                 <View style={styles.notifBadge}>
                   <Text style={styles.notifBadgeText}>{stats.commandes.en_attente}</Text>
                 </View>

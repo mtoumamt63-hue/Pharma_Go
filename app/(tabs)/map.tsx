@@ -11,7 +11,7 @@ import {
     TouchableOpacity,
     View
 } from 'react-native';
-import MapView, { LatLng, Marker, Polyline } from 'react-native-maps';
+import { PlatformMap, PlatformMarker, PlatformPolyline, LatLng } from '@/components/PlatformMap';
 
 // const { width, height } = Dimensions.get('window'); // Non utilisé pour l'instant
 
@@ -22,7 +22,7 @@ interface RoutePayload {
 
 export default function MapScreen() {
   const params = useLocalSearchParams<{ route?: string }>();
-  const mapRef = useRef<MapView | null>(null);
+  const mapRef = useRef<any>(null);
 
   const [region, setRegion] = useState({
     latitude: 48.8566,
@@ -87,7 +87,7 @@ export default function MapScreen() {
       </View>
 
       {/* Map */}
-      <MapView
+      <PlatformMap
         ref={mapRef}
         style={styles.map}
         initialRegion={region}
@@ -95,7 +95,7 @@ export default function MapScreen() {
       >
         {hasRoute ? (
           <>
-            <Marker
+            <PlatformMarker
               coordinate={routeData!.pharmacyLocation as LatLng}
               title="Pharmacie"
               description="Point de départ"
@@ -103,8 +103,8 @@ export default function MapScreen() {
               <View style={[styles.marker, { backgroundColor: '#2E7D32' }]}>
                 <Ionicons name="medkit-outline" size={16} color="#fff" />
               </View>
-            </Marker>
-            <Marker
+            </PlatformMarker>
+            <PlatformMarker
               coordinate={routeData!.clientLocation as LatLng}
               title="Client"
               description="Point d'arrivée"
@@ -112,17 +112,17 @@ export default function MapScreen() {
               <View style={[styles.marker, { backgroundColor: '#D32F2F' }]}>
                 <Ionicons name="person-outline" size={16} color="#fff" />
               </View>
-            </Marker>
-            <Polyline
+            </PlatformMarker>
+            <PlatformPolyline
               coordinates={[routeData!.pharmacyLocation as LatLng, routeData!.clientLocation as LatLng]}
               strokeColor={Colors.primary}
               strokeWidth={4}
             />
           </>
         ) : (
-          <Marker coordinate={{ latitude: 48.8566, longitude: 2.3522 }} title="Paris" />
+          <PlatformMarker coordinate={{ latitude: 48.8566, longitude: 2.3522 }} title="Paris" />
         )}
-      </MapView>
+      </PlatformMap>
 
       {/* Floating actions */}
       <View style={styles.fabContainer}>

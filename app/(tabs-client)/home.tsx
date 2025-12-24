@@ -1,23 +1,24 @@
+import { PlatformMap, PlatformMarker } from '@/components/PlatformMap';
 import { PrescriptionCamera } from '@/components/PrescriptionCamera';
 import { Colors } from '@/constants/colors';
+import { useAnalytics, useTrackEvent } from '@/hooks/useAnalytics';
+import { AnalyticsEvent } from '@/utils/analytics';
+import { formatDistance } from '@/utils/format';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
-import React, { useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import {
-    ActivityIndicator,
-    Image,
-    ScrollView,
-    StyleSheet,
-    Text,
-    TextInput,
-    TouchableOpacity,
-    View
+  ActivityIndicator,
+  Image,
+  ScrollView,
+  StyleSheet,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  View
 } from 'react-native';
-import MapView, { Marker } from 'react-native-maps';
 
-// const { width, height } = Dimensions.get('window'); // Non utilisé pour l'instant
-
-type Pharmacy = {
+interface Pharmacy {
   id: number;
   nom: string;
   adresse: string;
@@ -27,42 +28,45 @@ type Pharmacy = {
   longitude: number;
   note_moyenne: number;
   statut: string;
-  horaires_ouverture: any;
-  services: any;
+  horaires_ouverture?: any;
+  services?: any;
   date_creation: string;
   nombre_produits: number;
   nombre_avis: number;
   distance?: number;
-};
+  image?: any;
+}
 
 export default function ClientHomeScreen() {
-  const mapRef = useRef<MapView | null>(null);
+  useAnalytics('client-home');
+  const trackEvent = useTrackEvent();
+  
+  const mapRef = useRef<any>(null);
   const [search, setSearch] = useState('');
   const [pharmacies, setPharmacies] = useState<Pharmacy[]>([]);
   const [loading, setLoading] = useState(true);
   const [showPrescriptionCamera, setShowPrescriptionCamera] = useState(false);
-  const [region] = useState({
+  
+  const region = useMemo(() => ({
     latitude: 48.8566,
     longitude: 2.3522,
     latitudeDelta: 0.05,
     longitudeDelta: 0.05,
-  });
+  }), []);
 
-  useEffect(() => {
-    loadPharmacies();
-  }, []);
-
-  const loadPharmacies = async () => {
+  const loadPharmacies = useCallback(async () => {
     setLoading(true);
     try {
       // Simulation de données pour mode démo (backend déconnecté)
+      // TODO: Remplacer par un appel API réel avec apiService.searchPharmacies()
       setTimeout(() => {
-        setPharmacies([
+        const mockPharmacies: Pharmacy[] = [
           {
             id: 1,
             nom: 'Pharmacie Centrale',
             adresse: '123 Avenue des Champs-Élysées, 75008 Paris',
             telephone: '01 23 45 67 89',
+            email: 'contact@pharmacie-centrale.fr',
             latitude: 48.8566,
             longitude: 2.3522,
             distance: 0.5,
@@ -70,6 +74,7 @@ export default function ClientHomeScreen() {
             note_moyenne: 4.5,
             nombre_produits: 1250,
             nombre_avis: 89,
+            date_creation: '2024-01-01',
             image: require('@/assets/images/portrait-d-une-pharmacienne-travaillant-dans-la-pharmacie.jpg')
           },
           {
@@ -77,6 +82,7 @@ export default function ClientHomeScreen() {
             nom: 'Pharmacie du Marais',
             adresse: '45 Rue de Rivoli, 75004 Paris',
             telephone: '01 42 78 90 12',
+            email: 'contact@pharmacie-marais.fr',
             latitude: 48.8575,
             longitude: 2.3585,
             distance: 0.8,
@@ -84,6 +90,7 @@ export default function ClientHomeScreen() {
             note_moyenne: 4.2,
             nombre_produits: 980,
             nombre_avis: 67,
+            date_creation: '2024-01-01',
             image: require('@/assets/images/portrait-d-une-pharmacienne-travaillant-dans-la-pharmacie (1).jpg')
           },
           {
@@ -91,6 +98,7 @@ export default function ClientHomeScreen() {
             nom: 'Pharmacie Montmartre',
             adresse: '78 Rue des Abbesses, 75018 Paris',
             telephone: '01 46 06 67 89',
+            email: 'contact@pharmacie-montmartre.fr',
             latitude: 48.8844,
             longitude: 2.3372,
             distance: 2.1,
@@ -98,6 +106,7 @@ export default function ClientHomeScreen() {
             note_moyenne: 4.7,
             nombre_produits: 1150,
             nombre_avis: 156,
+            date_creation: '2024-01-01',
             image: require('@/assets/images/portrait-d-une-pharmacienne-travaillant-dans-la-pharmacie (2).jpg')
           },
           {
@@ -105,39 +114,63 @@ export default function ClientHomeScreen() {
             nom: 'Pharmacie Saint-Germain',
             adresse: '12 Boulevard Saint-Germain, 75005 Paris',
             telephone: '01 43 54 76 98',
+            email: 'contact@pharmacie-saintgermain.fr',
             latitude: 48.8534,
             longitude: 2.3488,
             distance: 1.2,
             statut: 'active',
             note_moyenne: 4.3,
-            image: require('@/assets/images/portrait-d-une-femme-travaillant-dans-l-industrie-pharmaceutique.jpg'),
             nombre_produits: 890,
-            nombre_avis: 43
+            nombre_avis: 43,
+            date_creation: '2024-01-01',
+            image: require('@/assets/images/portrait-d-une-femme-travaillant-dans-l-industrie-pharmaceutique.jpg')
           }
-        ]);
+        ];
+        setPharmacies(mockPharmacies);
         setLoading(false);
+        trackEvent.track(AnalyticsEvent.SEARCH_PERFORMED, { type: 'pharmacies', count: mockPharmacies.length });
       }, 1000);
-      
     } catch (error) {
       console.error('Erreur chargement pharmacies:', error);
       setPharmacies([]);
       setLoading(false);
+      trackEvent.track(AnalyticsEvent.ERROR_OCCURRED, { context: 'loadPharmacies' });
     }
-  };
+  }, [trackEvent]);
+
+  useEffect(() => {
+    loadPharmacies();
+  }, [loadPharmacies]);
 
   const filtered = useMemo(() => {
     const q = search.trim().toLowerCase();
     if (!q) return pharmacies;
-    return pharmacies.filter(
+    const results = pharmacies.filter(
       p => p.nom.toLowerCase().includes(q) || p.adresse.toLowerCase().includes(q)
     );
-  }, [search, pharmacies]);
+    if (results.length > 0) {
+      trackEvent.track(AnalyticsEvent.SEARCH_PERFORMED, { 
+        type: 'pharmacies', 
+        query: q, 
+        results: results.length 
+      });
+    }
+    return results;
+  }, [search, pharmacies, trackEvent]);
 
-  const handlePrescriptionPhoto = (photoUri: string) => {
-    // La photo a été prise et envoyée au pharmacien
+  const handlePrescriptionPhoto = useCallback((photoUri: string) => {
     console.log('Photo d\'ordonnance prise:', photoUri);
+    trackEvent.track(AnalyticsEvent.PRODUCT_VIEWED, { type: 'prescription_photo' });
     setShowPrescriptionCamera(false);
-  };
+  }, [trackEvent]);
+
+  const handlePharmacyPress = useCallback((pharmacy: Pharmacy) => {
+    trackEvent.track(AnalyticsEvent.PHARMACY_VIEWED, { pharmacyId: pharmacy.id, pharmacyName: pharmacy.nom });
+    router.push({ 
+      pathname: '/pharmacy/[id]', 
+      params: { id: pharmacy.id.toString(), data: JSON.stringify(pharmacy) } 
+    });
+  }, [trackEvent]);
 
   return (
     <View style={styles.container}>
@@ -156,10 +189,19 @@ export default function ClientHomeScreen() {
               </View>
             </View>
             <View style={styles.headerActions}>
-              <TouchableOpacity style={styles.actionButton}>
+              <TouchableOpacity 
+                style={styles.actionButton}
+                accessibilityLabel="Recherche"
+                accessibilityRole="button"
+              >
                 <Ionicons name="search-outline" size={20} color={Colors.primary} />
               </TouchableOpacity>
-              <TouchableOpacity style={styles.actionButton}>
+              <TouchableOpacity 
+                style={styles.actionButton}
+                accessibilityLabel="Notifications"
+                accessibilityHint="Vous avez 2 nouvelles notifications"
+                accessibilityRole="button"
+              >
                 <Ionicons name="notifications-outline" size={20} color={Colors.text} />
                 <View style={styles.notificationBadge}>
                   <Text style={styles.badgeText}>2</Text>
@@ -173,26 +215,43 @@ export default function ClientHomeScreen() {
         <View style={styles.quickActions}>
           <TouchableOpacity 
             style={styles.quickActionItem}
-            onPress={() => setShowPrescriptionCamera(true)}
+            onPress={() => {
+              setShowPrescriptionCamera(true);
+              trackEvent.track(AnalyticsEvent.PRODUCT_VIEWED, { type: 'prescription_camera' });
+            }}
+            accessibilityLabel="Prendre une photo d'ordonnance"
+            accessibilityRole="button"
           >
             <View style={[styles.quickActionIcon, { backgroundColor: Colors.success }]}>
               <Ionicons name="camera" size={24} color="#fff" />
             </View>
             <Text style={styles.quickActionText}>Ordonnance</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.quickActionItem}>
+          <TouchableOpacity 
+            style={styles.quickActionItem}
+            accessibilityLabel="Rechercher des médicaments"
+            accessibilityRole="button"
+          >
             <View style={styles.quickActionIcon}>
               <Ionicons name="medkit-outline" size={24} color="#fff" />
             </View>
             <Text style={styles.quickActionText}>Médicaments</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.quickActionItem}>
+          <TouchableOpacity 
+            style={styles.quickActionItem}
+            accessibilityLabel="Produits de santé"
+            accessibilityRole="button"
+          >
             <View style={styles.quickActionIcon}>
               <Ionicons name="medical-outline" size={24} color="#fff" />
             </View>
             <Text style={styles.quickActionText}>Santé</Text>
           </TouchableOpacity>
-          <TouchableOpacity style={styles.quickActionItem}>
+          <TouchableOpacity 
+            style={styles.quickActionItem}
+            accessibilityLabel="Produits de beauté"
+            accessibilityRole="button"
+          >
             <View style={styles.quickActionIcon}>
               <Ionicons name="heart-outline" size={24} color="#fff" />
             </View>
@@ -206,10 +265,13 @@ export default function ClientHomeScreen() {
           <Ionicons name="search" size={20} color={Colors.textSecondary} />
           <TextInput
             style={styles.searchInput}
-              placeholder="Rechercher une pharmacie..."
+            placeholder="Rechercher une pharmacie..."
             placeholderTextColor={Colors.textSecondary}
             value={search}
             onChangeText={setSearch}
+            accessibilityLabel="Champ de recherche de pharmacie"
+            accessibilityHint="Tapez pour rechercher une pharmacie par nom ou adresse"
+            accessibilityRole="search"
           />
           {search.length > 0 && (
               <TouchableOpacity onPress={() => setSearch('')} style={styles.clearButton}>
@@ -221,30 +283,22 @@ export default function ClientHomeScreen() {
 
         {/* Map View */}
         <View style={styles.mapWrapper}>
-          <MapView
+          <PlatformMap
             ref={mapRef}
             style={styles.map}
             initialRegion={region}
-            onMapReady={() => {
-              // Fit to markers on mount
-              if (pharmacies.length > 0) {
-                setTimeout(() => {
-                  mapRef.current?.fitToCoordinates(pharmacies.map(p => ({ latitude: p.latitude, longitude: p.longitude })), {
-                    edgePadding: { top: 60, right: 60, bottom: 60, left: 60 },
-                    animated: true,
-                  });
-                }, 300);
-              }
+            onRegionChangeComplete={(newRegion) => {
+              // Callback optionnel pour les changements de région
             }}
           >
             {pharmacies.map((p) => (
-              <Marker key={p.id} coordinate={{ latitude: p.latitude, longitude: p.longitude }} title={p.nom} description={p.adresse}>
-                <View style={[styles.marker, { backgroundColor: p.statut === 'active' ? '#2E7D32' : '#BDBDBD' }]}>
+              <PlatformMarker key={p.id} coordinate={{ latitude: p.latitude, longitude: p.longitude }} title={p.nom} description={p.adresse}>
+                <View style={[styles.marker, { backgroundColor: p.statut === 'active' ? '#03691b' : '#BDBDBD' }]}>
                   <Ionicons name="medkit-outline" size={14} color="#fff" />
                 </View>
-              </Marker>
+              </PlatformMarker>
             ))}
-          </MapView>
+          </PlatformMap>
         </View>
 
         {/* List of Pharmacies */}
@@ -266,13 +320,23 @@ export default function ClientHomeScreen() {
               <TouchableOpacity
                 key={p.id}
                 style={styles.card}
-                onPress={() => router.push({ pathname: '/pharmacy/[id]', params: { id: p.id, data: JSON.stringify(p) } })}
+                onPress={() => handlePharmacyPress(p)}
+                accessibilityLabel={`${p.nom}, ${p.adresse}`}
+                accessibilityHint={`Note: ${p.note_moyenne.toFixed(1)} étoiles, ${p.distance ? formatDistance(p.distance) : 'distance inconnue'}`}
+                accessibilityRole="button"
               >
-                <Image source={p.image || require('@/assets/images/Logo.png')} style={styles.cardImage} />
-                <View style={{ flex: 1 }}>
+                <Image 
+                  source={p.image || require('@/assets/images/Logo.png')} 
+                  style={styles.cardImage}
+                  accessibilityLabel={`Photo de ${p.nom}`}
+                />
+                <View style={styles.cardContent}>
                   <View style={styles.cardHeader}>
                     <Text style={styles.cardTitle}>{p.nom}</Text>
-                    <View style={[styles.statusDot, { backgroundColor: p.statut === 'active' ? '#2E7D32' : '#BDBDBD' }]} />
+                    <View 
+                      style={[styles.statusDot, { backgroundColor: p.statut === 'active' ? '#03691b' : '#BDBDBD' }]} 
+                      accessibilityLabel={p.statut === 'active' ? 'Ouvert' : 'Fermé'}
+                    />
                   </View>
                   <Text style={styles.cardSubtitle} numberOfLines={1}>{p.adresse}</Text>
                   <View style={styles.cardMeta}>
@@ -283,7 +347,7 @@ export default function ClientHomeScreen() {
                     {p.distance && (
                       <>
                         <Ionicons name="walk-outline" size={14} color={Colors.textSecondary} />
-                        <Text style={styles.cardMetaText}>{p.distance.toFixed(1)} km</Text>
+                        <Text style={styles.cardMetaText}>{formatDistance(p.distance)}</Text>
                       </>
                     )}
                   </View>
@@ -353,7 +417,7 @@ const styles = StyleSheet.create({
     width: 12,
     height: 12,
     borderRadius: 6,
-    backgroundColor: '#10B981',
+    backgroundColor: '#03691b',
     borderWidth: 2,
     borderColor: Colors.white,
   },
@@ -524,6 +588,9 @@ const styles = StyleSheet.create({
     height: 60, 
     borderRadius: 12, 
     marginRight: 12,
+  },
+  cardContent: {
+    flex: 1,
   },
   cardHeader: { 
     flexDirection: 'row', 

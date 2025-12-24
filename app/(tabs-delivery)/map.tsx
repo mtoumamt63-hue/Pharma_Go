@@ -12,7 +12,7 @@ import {
     TouchableOpacity,
     View,
 } from 'react-native';
-import MapView, { Marker, Polyline } from 'react-native-maps';
+import { PlatformMap, PlatformMarker, PlatformPolyline } from '@/components/PlatformMap';
 import { apiService } from '../../services/api';
 
 const { width, height } = Dimensions.get('window');
@@ -35,7 +35,7 @@ type DeliveryOrder = {
 };
 
 export default function DeliveryMapScreen() {
-  const mapRef = useRef<MapView | null>(null);
+  const mapRef = useRef<any>(null);
   const [orders, setOrders] = useState<DeliveryOrder[]>([]);
   const [loading, setLoading] = useState(true);
   const [selectedOrder, setSelectedOrder] = useState<DeliveryOrder | null>(null);
@@ -128,14 +128,13 @@ export default function DeliveryMapScreen() {
     return (
       <View key={order.id}>
         {/* Marqueur pharmacie */}
-        <Marker
+        <PlatformMarker
           coordinate={{
             latitude: order.pharmacie_latitude,
             longitude: order.pharmacie_longitude
           }}
           title={`Pharmacie: ${order.pharmacie_nom}`}
           description={`Commande: ${order.numero_commande}`}
-          onPress={() => setSelectedOrder(isSelected ? null : order)}
         >
           <View style={[
             styles.marker,
@@ -144,18 +143,17 @@ export default function DeliveryMapScreen() {
           ]}>
             <Ionicons name="storefront" size={16} color="#fff" />
           </View>
-        </Marker>
+          </PlatformMarker>
 
         {/* Marqueur livraison */}
         {order.latitude_livraison && order.longitude_livraison && (
-          <Marker
+          <PlatformMarker
             coordinate={{
               latitude: order.latitude_livraison,
               longitude: order.longitude_livraison
             }}
             title={`Livraison: ${order.client_prenom} ${order.client_nom}`}
             description={`${order.adresse_livraison}`}
-            onPress={() => setSelectedOrder(isSelected ? null : order)}
           >
             <View style={[
               styles.marker,
@@ -165,12 +163,12 @@ export default function DeliveryMapScreen() {
             ]}>
               <Ionicons name="location" size={16} color="#fff" />
             </View>
-          </Marker>
+          </PlatformMarker>
         )}
 
         {/* Ligne entre pharmacie et livraison */}
         {order.latitude_livraison && order.longitude_livraison && (
-          <Polyline
+          <PlatformPolyline
             coordinates={[
               {
                 latitude: order.pharmacie_latitude,
@@ -183,7 +181,6 @@ export default function DeliveryMapScreen() {
             ]}
             strokeColor={getStatusColor(order.statut)}
             strokeWidth={3}
-            strokePattern={[5, 5]}
           />
         )}
       </View>
@@ -209,17 +206,15 @@ export default function DeliveryMapScreen() {
 
       {/* Map */}
       <View style={styles.mapContainer}>
-        <MapView
+        <PlatformMap
           ref={mapRef}
           style={styles.map}
           initialRegion={region}
           showsUserLocation={true}
           showsMyLocationButton={true}
-          showsCompass={true}
-          showsScale={true}
         >
           {orders.map(renderOrderMarker)}
-        </MapView>
+        </PlatformMap>
 
         {/* Legend */}
         <View style={styles.legend}>

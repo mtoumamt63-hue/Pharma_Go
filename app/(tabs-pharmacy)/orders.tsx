@@ -103,8 +103,12 @@ export default function PharmacyOrdersScreen() {
     const order = data.find(o => o.id === id);
     if (!order) return;
 
-    const statusOrder = ['en_attente', 'confirmee', 'en_preparation', 'pret', 'en_livraison', 'livree'] as const;
-    const currentIndex = statusOrder.indexOf(order.statut);
+    const statusOrder: Array<Exclude<Order['statut'], 'annulee'>> = ['en_attente', 'confirmee', 'en_preparation', 'pret', 'en_livraison', 'livree'];
+    if (order.statut === 'annulee') {
+      Alert.alert('Erreur', 'Impossible de modifier le statut d\'une commande annulée');
+      return;
+    }
+    const currentIndex = statusOrder.indexOf(order.statut as Exclude<Order['statut'], 'annulee'>);
     const nextStatus = statusOrder[Math.min(currentIndex + 1, statusOrder.length - 1)];
 
     try {
